@@ -1,0 +1,20 @@
+[
+  {
+    "id": "u001",
+    "username": "admin",
+    "password": "123456",
+    "email": "admin@example.com",
+    "nickname": "管理员",
+    "role": "admin",
+    "createdAt": "2026-01-01"
+  },
+  {
+    "id": "u002",
+    "username": "testuser",
+    "password": "test123",
+    "email": "testuser@example.com",
+    "nickname": "测试用户",
+    "role": "user",
+    "createdAt": "2026-03-15"
+  }
+]

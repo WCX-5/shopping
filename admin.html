@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 优品商城</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- 左侧侧边栏 -->
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <span class="admin-logo-icon">&#128188;</span>
+      <span class="admin-logo-text">优品商城</span>
+      <span class="admin-logo-sub">后台管理</span>
+    </div>
+    
+    <nav class="admin-nav">
+      <ul class="admin-nav-list">
+        <li class="admin-nav-item active" data-menu="dashboard">
+          <span class="nav-icon">&#128187;</span>
+          <span class="nav-text">数据概览</span>
+        </li>
+        <li class="admin-nav-item" data-menu="products">
+          <span class="nav-icon">&#128722;</span>
+          <span class="nav-text">商品管理</span>
+        </li>
+        <li class="admin-nav-item" data-menu="orders">
+          <span class="nav-icon">&#128190;</span>
+          <span class="nav-text">订单管理</span>
+        </li>
+        <li class="admin-nav-item" data-menu="users">
+          <span class="nav-icon">&#128100;</span>
+          <span class="nav-text">用户管理</span>
+        </li>
+        <li class="admin-nav-item" data-menu="categories">
+          <span class="nav-icon">&#128193;</span>
+          <span class="nav-text">分类管理</span>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="admin-footer">
+      <button class="btn-logout" onclick="handleLogout()">
+        <span>&#128274;</span>
+        <span>退出登录</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="admin-main">
+    <!-- 顶部导航 -->
+    <header class="admin-header">
+      <div class="header-left">
+        <h1 class="page-title" id="pageTitle">数据概览</h1>
+        <p class="page-subtitle" id="pageSubtitle">欢迎回来，管理员</p>
+      </div>
+      <div class="header-right">
+        <div class="admin-user-info">
+          <span class="user-icon">&#128100;</span>
+          <span class="user-name" id="userName">管理员</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 内容区域 -->
+    <div class="admin-content">
+
+      <!-- 数据概览面板 -->
+      <section id="dashboard-panel" class="content-panel active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">&#128722;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="statProducts">0</div>
+              <div class="stat-label">商品总数</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-green">&#128190;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="statOrders">0</div>
+              <div class="stat-label">订单总数</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-orange">&#128100;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="statUsers">0</div>
+              <div class="stat-label">用户总数</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-purple">&#128176;</div>
+            <div class="stat-info">
+              <div class="stat-value" id="statRevenue">¥0</div>
+              <div class="stat-label">总销售额</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="chart-card">
+            <h3 class="chart-title">商品分类分布</h3>
+            <div class="category-chart" id="categoryChart"></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-title">热门商品 TOP 5</h3>
+            <div class="top-products" id="topProducts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 商品管理面板 -->
+      <section id="products-panel" class="content-panel hidden">
+        <div class="panel-header">
+          <div class="search-box">
+            <input type="text" id="productSearch" placeholder="搜索商品名称...">
+            <button class="btn-search" onclick="searchProducts()">搜索</button>
+          </div>
+          <button class="btn btn-primary" onclick="showAddProductModal()">
+            <span>&#128994;</span> 添加商品
+          </button>
+        </div>
+        
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>商品图片</th>
+                <th>商品名称</th>
+                <th>分类</th>
+                <th>价格</th>
+                <th>库存</th>
+                <th>销量</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 订单管理面板 -->
+      <section id="orders-panel" class="content-panel hidden">
+        <div class="panel-header">
+          <div class="filter-row">
+            <select id="orderStatusFilter" onchange="filterOrders()">
+              <option value="all">全部状态</option>
+              <option value="pending">待支付</option>
+              <option value="paid">已支付</option>
+              <option value="shipped">已发货</option>
+              <option value="completed">已完成</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>订单编号</th>
+                <th>用户</th>
+                <th>商品数量</th>
+                <th>订单金额</th>
+                <th>状态</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 用户管理面板 -->
+      <section id="users-panel" class="content-panel hidden">
+        <div class="panel-header">
+          <div class="search-box">
+            <input type="text" id="userSearch" placeholder="搜索用户名...">
+            <button class="btn-search" onclick="searchUsers()">搜索</button>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>用户名</th>
+                <th>昵称</th>
+                <th>邮箱</th>
+                <th>角色</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 分类管理面板 -->
+      <section id="categories-panel" class="content-panel hidden">
+        <div class="panel-header">
+          <button class="btn btn-primary" onclick="showAddCategoryModal()">
+            <span>&#128994;</span> 添加分类
+          </button>
+        </div>
+        
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 添加商品弹窗 -->
+  <div class="modal-overlay" id="addProductModal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>添加商品</h3>
+        <button class="modal-close" onclick="closeModal('addProductModal')">&#10006;</button>
+      </div>
+      <form id="addProductForm" onsubmit="submitAddProduct(event)">
+        <div class="form-group">
+          <label>商品名称</label>
+          <input type="text" id="productName" required>
+        </div>
+        <div class="form-group">
+          <label>商品描述</label>
+          <textarea id="productDesc" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>价格</label>
+            <input type="number" id="productPrice" required min="0" step="0.01">
+          </div>
+          <div class="form-group">
+            <label>原价</label>
+            <input type="number" id="productOriginalPrice" required min="0" step="0.01">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>分类</label>
+            <select id="productCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label>库存</label>
+            <input type="number" id="productStock" required min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>商品图片URL</label>
+          <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('addProductModal')">取消</button>
+          <button type="submit" class="btn btn-primary">确认添加</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 添加分类弹窗 -->
+  <div class="modal-overlay" id="addCategoryModal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>添加分类</h3>
+        <button class="modal-close" onclick="closeModal('addCategoryModal')">&#10006;</button>
+      </div>
+      <form id="addCategoryForm" onsubmit="submitAddCategory(event)">
+        <div class="form-group">
+          <label>分类名称</label>
+          <input type="text" id="categoryName" required>
+        </div>
+        <div class="form-group">
+          <label>分类图标</label>
+          <input type="text" id="categoryIcon" placeholder="输入emoji图标">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('addCategoryModal')">取消</button>
+          <button type="submit" class="btn btn-primary">确认添加</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

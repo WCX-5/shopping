@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>优品商城 - 首页</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-icon">&#128095;</span>
+        <span>优品商城</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" data-page="home">首页</a></li>
+        <li><a href="products.html" class="nav-link" data-page="products">商品列表</a></li>
+        <li><a href="cart.html" class="nav-link" data-page="cart">购物车</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart">
+          <span class="nav-cart-icon">&#128722;</span>
+          <span class="nav-cart-badge">0</span>
+        </a>
+        <a href="admin.html" class="nav-link nav-admin-link" style="display:none;" data-page="admin">&#128188; 管理后台</a>
+        <div class="nav-user" style="display:none;">
+          <span class="nav-user-icon">&#128100;</span>
+          <span class="nav-user-text">用户</span>
+        </div>
+        <a href="login.html" class="nav-link nav-login-link" data-page="login">登录</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 轮播广告 -->
+  <section class="carousel-section">
+    <div class="container">
+      <div class="carousel" id="carousel">
+        <div class="carousel-track">
+          <div class="carousel-slide" style="background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);">
+            <div class="carousel-content">
+              <span class="carousel-badge">限时特惠</span>
+              <h2 class="carousel-title">年中大促 全场5折起</h2>
+              <p class="carousel-desc">精选数码爆款，最高直降2000元</p>
+              <button class="btn btn-primary btn-lg" onclick="window.location.href='products.html?category=digital'">立即抢购</button>
+            </div>
+            <div class="carousel-image">
+              <span style="font-size:220px;">&#128247;</span>
+            </div>
+          </div>
+          <div class="carousel-slide" style="background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);">
+            <div class="carousel-content">
+              <span class="carousel-badge">新品首发</span>
+              <h2 class="carousel-title">智能家居 品质生活</h2>
+              <p class="carousel-desc">家居好物，让生活更舒适</p>
+              <button class="btn btn-primary btn-lg" onclick="window.location.href='products.html?category=home'">查看详情</button>
+            </div>
+            <div class="carousel-image">
+              <span style="font-size:220px;">&#127968;</span>
+            </div>
+          </div>
+          <div class="carousel-slide" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+            <div class="carousel-content">
+              <span class="carousel-badge">品质保证</span>
+              <h2 class="carousel-title">食品生鲜 新鲜直达</h2>
+              <p class="carousel-desc">产地直采，24小时送达</p>
+              <button class="btn btn-primary btn-lg" onclick="window.location.href='products.html?category=food'">马上选购</button>
+            </div>
+            <div class="carousel-image">
+              <span style="font-size:220px;">&#127822;</span>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn carousel-prev" aria-label="上一张">&#10094;</button>
+        <button class="carousel-btn carousel-next" aria-label="下一张">&#10095;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分类导航 -->
+  <section class="category-section">
+    <div class="container">
+      <div class="category-list" id="categoryList"></div>
+    </div>
+  </section>
+
+  <!-- 推荐商品 -->
+  <section class="recommend-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title">&#9733; 热门推荐</h2>
+          <p class="section-subtitle">精选人气商品，品质保证</p>
+        </div>
+        <a href="products.html" class="section-more">查看全部 &#8250;</a>
+      </div>
+      <div class="product-grid" id="recommendProducts"></div>
+    </div>
+  </section>
+
+  <!-- 最新上架 -->
+  <section class="new-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 class="section-title">&#127377; 最新上架</h2>
+          <p class="section-subtitle">新品首发，先到先得</p>
+        </div>
+        <a href="products.html?sort=new" class="section-more">查看全部 &#8250;</a>
+      </div>
+      <div class="product-grid" id="newProducts"></div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-title">&#128095; 关于优品</h4>
+          <p class="footer-text">优品商城是一站式购物平台，致力于为用户提供优质商品和贴心服务。</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">购物指南</h4>
+          <ul class="footer-links">
+            <li><a href="#">购物流程</a></li>
+            <li><a href="#">支付方式</a></li>
+            <li><a href="#">配送说明</a></li>
+            <li><a href="#">售后服务</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">帮助中心</h4>
+          <ul class="footer-links">
+            <li><a href="#">常见问题</a></li>
+            <li><a href="#">联系客服</a></li>
+            <li><a href="#">意见反馈</a></li>
+            <li><a href="#">隐私政策</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">联系我们</h4>
+          <ul class="footer-links">
+            <li>&#128222; 400-888-8888</li>
+            <li>&#9993;&#65039; service@example.com</li>
+            <li>&#127970; 周一至周日 9:00-22:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 优品商城 YouPin Mall. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

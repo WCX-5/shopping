@@ -1,0 +1,246 @@
+/* ============ 页面布局 ============ */
+.products-page {
+  padding: 24px 20px 48px;
+  min-height: calc(100vh - 64px);
+}
+
+.products-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ============ 侧边栏 ============ */
+.sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.sidebar-block {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+}
+
+.category-list-side {
+  list-style: none;
+}
+
+.category-item-side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 2px;
+}
+
+.category-item-side:hover {
+  background: var(--primary-light);
+}
+
+.category-item-side.active {
+  background: var(--primary-color);
+  color: var(--bg-white);
+}
+
+.category-item-side.active .category-count-side {
+  color: var(--bg-white);
+  opacity: 0.85;
+}
+
+.category-name-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.category-icon-side {
+  font-size: 18px;
+}
+
+.category-count-side {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ============ 价格筛选 ============ */
+.price-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.price-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.price-input:focus {
+  border-color: var(--primary-color);
+}
+
+.price-separator {
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+/* ============ 筛选栏 ============ */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+}
+
+.filter-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-label {
+  font-size: 14px;
+  color: var(--text-gray);
+  margin-right: 4px;
+}
+
+.sort-btn {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-dark);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.sort-btn.active {
+  background: var(--primary-color);
+  color: var(--bg-white);
+}
+
+.filter-result {
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+.result-count {
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* ============ 商品网格 ============ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 80px 20px;
+  text-align: center;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+/* ============ 页脚（简化版） ============ */
+.footer {
+  margin-top: 60px;
+  padding: 24px 0;
+  background: var(--text-dark);
+  color: #6B7280;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products-layout {
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .filter-sort {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>购物车 - 优品商城</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-icon">&#128095;</span>
+        <span>优品商城</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" data-page="home">首页</a></li>
+        <li><a href="products.html" class="nav-link" data-page="products">商品列表</a></li>
+        <li><a href="cart.html" class="nav-link" data-page="cart">购物车</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart">
+          <span class="nav-cart-icon">&#128722;</span>
+          <span class="nav-cart-badge">0</span>
+        </a>
+        <a href="admin.html" class="nav-link nav-admin-link" style="display:none;" data-page="admin">&#128188; 管理后台</a>
+        <div class="nav-user" style="display:none;">
+          <span class="nav-user-icon">&#128100;</span>
+          <span class="nav-user-text">用户</span>
+        </div>
+        <a href="login.html" class="nav-link nav-login-link" data-page="login">登录</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 购物车主体 -->
+  <div class="container cart-page">
+    <div class="page-header">
+      <h1 class="page-title">&#128722; 我的购物车</h1>
+      <p class="page-subtitle">共 <span id="cartItemCount">0</span> 件商品</p>
+    </div>
+
+    <div class="cart-content" id="cartContent">
+
+      <!-- 空购物车状态 -->
+      <div class="cart-empty hidden" id="cartEmpty">
+        <div class="cart-empty-icon">&#128722;</div>
+        <div class="cart-empty-text">购物车还是空的，快去挑选心仪的商品吧！</div>
+        <button class="btn btn-primary btn-lg" onclick="window.location.href='products.html'">去逛逛</button>
+      </div>
+
+      <!-- 购物车有商品时显示 -->
+      <div class="cart-table-wrapper" id="cartTableWrapper">
+
+        <!-- 表头 -->
+        <div class="cart-table cart-table-header">
+          <div class="cart-cell cart-cell-check">
+            <label class="checkbox-wrapper">
+              <input type="checkbox" id="selectAllCheckbox">
+              <span class="checkbox-custom"></span>
+              <span>全选</span>
+            </label>
+          </div>
+          <div class="cart-cell cart-cell-product">商品信息</div>
+          <div class="cart-cell cart-cell-price">单价</div>
+          <div class="cart-cell cart-cell-quantity">数量</div>
+          <div class="cart-cell cart-cell-subtotal">小计</div>
+          <div class="cart-cell cart-cell-action">操作</div>
+        </div>
+
+        <!-- 商品列表 -->
+        <div class="cart-table-body" id="cartItems"></div>
+
+      </div>
+
+    </div>
+
+    <!-- 底部结算栏 -->
+    <div class="cart-footer hidden" id="cartFooter">
+      <div class="cart-footer-left">
+        <label class="checkbox-wrapper">
+          <input type="checkbox" id="selectAllCheckboxFooter">
+          <span class="checkbox-custom"></span>
+          <span>全选</span>
+        </label>
+        <button class="btn-link" onclick="removeSelected()">删除选中</button>
+        <button class="btn-link" onclick="clearCart()">清空购物车</button>
+      </div>
+      <div class="cart-footer-right">
+        <div class="cart-summary">
+          <div class="cart-summary-row">
+            <span>已选商品</span>
+            <span><span id="selectedCount" class="summary-count">0</span> 件</span>
+          </div>
+          <div class="cart-summary-row summary-total">
+            <span>合计：</span>
+            <span class="summary-total-price"><span style="font-size:18px;">¥</span><span id="totalPrice" style="font-size:28px;">0.00</span></span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="checkoutBtn" onclick="handleCheckout()">去结算</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 优品商城 YouPin Mall. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

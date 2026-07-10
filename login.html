@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户登录 - 优品商城</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-icon">&#128095;</span>
+        <span>优品商城</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link" data-page="home">首页</a></li>
+        <li><a href="products.html" class="nav-link" data-page="products">商品列表</a></li>
+        <li><a href="cart.html" class="nav-link" data-page="cart">购物车</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-cart">
+          <span class="nav-cart-icon">&#128722;</span>
+          <span class="nav-cart-badge">0</span>
+        </a>
+        <a href="admin.html" class="nav-link nav-admin-link" style="display:none;" data-page="admin">&#128188; 管理后台</a>
+        <div class="nav-user" style="display:none;">
+          <span class="nav-user-icon">&#128100;</span>
+          <span class="nav-user-text">用户</span>
+        </div>
+        <a href="login.html" class="nav-link nav-login-link" data-page="login">登录</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 登录页面主体 -->
+  <div class="login-page">
+    <div class="container login-container">
+
+      <!-- 左侧宣传文案 -->
+      <div class="login-left">
+        <h1 class="login-hero-title">欢迎来到<br>优品商城</h1>
+        <p class="login-hero-desc">精选优质商品，享受便捷购物体验</p>
+        <ul class="login-feature-list">
+          <li>
+            <span class="feature-icon">&#127947;</span>
+            <div>
+              <strong>品质保障</strong>
+              <p>严选优质商品，正品保障</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon">&#128666;</span>
+            <div>
+              <strong>极速配送</strong>
+              <p>次日达服务，快速送达</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon">&#128176;</span>
+            <div>
+              <strong>优惠多多</strong>
+              <p>每日特惠，会员专享折扣</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 右侧登录表单 -->
+      <div class="login-right">
+        <div class="login-card">
+          <div class="login-card-header">
+            <h2 class="login-card-title">用户登录</h2>
+            <p class="login-card-subtitle">登录后畅享购物体验</p>
+          </div>
+
+          <form id="loginForm" class="login-form" novalidate>
+
+            <div class="form-group" id="usernameGroup">
+              <label class="form-label" for="username">用户名</label>
+              <div class="form-input-wrap">
+                <span class="form-icon">&#128100;</span>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  class="form-input"
+                  placeholder="请输入用户名"
+                  autocomplete="username"
+                >
+              </div>
+              <span class="form-error" id="usernameError"></span>
+            </div>
+
+            <div class="form-group" id="passwordGroup">
+              <label class="form-label" for="password">密码</label>
+              <div class="form-input-wrap">
+                <span class="form-icon">&#128274;</span>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input"
+                  placeholder="请输入密码"
+                  autocomplete="current-password"
+                >
+                <button type="button" class="form-toggle" id="togglePassword" aria-label="切换密码显示">
+                  <span id="passwordToggleIcon">&#128065;</span>
+                </button>
+              </div>
+              <span class="form-error" id="passwordError"></span>
+            </div>
+
+            <div class="form-extra">
+              <label class="checkbox-wrapper" style="gap:6px;">
+                <input type="checkbox" id="rememberMe">
+                <span class="checkbox-custom" style="width:16px; height:16px;"></span>
+                <span style="font-size:13px; font-weight:normal; color:var(--text-gray);">记住我</span>
+              </label>
+              <a href="#" class="form-link" onclick="alert('请联系客服找回密码'); return false;">忘记密码？</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitBtn">
+              <span id="btnText">登录</span>
+            </button>
+
+            <div class="form-hint">
+              <p>测试账号：<strong>admin</strong> / 密码：<strong>123456</strong></p>
+              <p>或使用：<strong>testuser</strong> / <strong>test123</strong></p>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

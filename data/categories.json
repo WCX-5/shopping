@@ -1,0 +1,44 @@
+[
+  {
+    "id": "all",
+    "name": "全部商品",
+    "icon": "\u2606",
+    "count": 16
+  },
+  {
+    "id": "digital",
+    "name": "数码电子",
+    "icon": "\uD83D\uDCF1",
+    "count": 5
+  },
+  {
+    "id": "fashion",
+    "name": "服饰鞋包",
+    "icon": "\uD83D\uDC5F",
+    "count": 3
+  },
+  {
+    "id": "home",
+    "name": "家居生活",
+    "icon": "\uD83C\uDFE0",
+    "count": 3
+  },
+  {
+    "id": "food",
+    "name": "食品生鲜",
+    "icon": "\uD83C\uDF4E",
+    "count": 2
+  },
+  {
+    "id": "toy",
+    "name": "母婴玩具",
+    "icon": "\uD83E\uDDE8",
+    "count": 2
+  },
+  {
+    "id": "book",
+    "name": "图书文娱",
+    "icon": "\uD83D\uDCDA",
+    "count": 1
+  }
+]
